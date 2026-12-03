@@ -1,0 +1,39 @@
+{
+  "dataset": "yelp2018",
+  "split_seed": 2026,
+  "split_policy": "per-user floor(0.1*n) validation and floor(0.2*n) test, min 1; remainder train; exclude unsupported held-out items",
+  "core": 5,
+  "upstream": {
+    "rows": 1561406,
+    "users": 31668,
+    "items": 38048,
+    "threshold": null,
+    "note": "Union of upstream binarized train/test; original upstream partitions retained in raw/."
+  },
+  "rating_qualified_rows": 1561406,
+  "users": 31668,
+  "items": 38048,
+  "interactions": 1561406,
+  "train": 1117356,
+  "validation": 143637,
+  "test": 300413,
+  "train_supported_items": 38048,
+  "excluded_validation_pairs": 0,
+  "excluded_test_pairs": 0,
+  "provenance": "New deterministic split of a pinned public benchmark release; NOT the original paper split.",
+  "sha256": {
+    "interactions.tsv": "f18ca3a4ee24fec69a56eee03bd054c85ae7c669125adfd07e65a6a7298e4906",
+    "item_mapping.tsv": "cd76b818d35d8c2217bf8bcf9ecc02197c57858429fe24c8c512e7f5ec2acb0a",
+    "splits.npz": "a0fd657df31b77407ef743537b3745e69f855f19950575c73223ab451c1867b2",
+    "test.tsv": "6bcadfd8ce1e857cbfb53fdbd0932b43305929d4ee6d8780094b66207e353701",
+    "train.tsv": "c73abcf2c1957681ab833cff58408488212aeada0f1fc8459317894b11eaec46",
+    "user_mapping.tsv": "ce8d478d2574f46cebca6c4e6236dc54b5baaab3410ddd8f8fe9c3bb6fb902aa",
+    "validation.tsv": "bc35d21d61d84f370434441171833fe4cf3a7c66c0cde57667cbb8cd2f34d74d",
+    "interactions.txt": "f18ca3a4ee24fec69a56eee03bd054c85ae7c669125adfd07e65a6a7298e4906",
+    "item_mapping.txt": "cd76b818d35d8c2217bf8bcf9ecc02197c57858429fe24c8c512e7f5ec2acb0a",
+    "test.txt": "6bcadfd8ce1e857cbfb53fdbd0932b43305929d4ee6d8780094b66207e353701",
+    "train.txt": "c73abcf2c1957681ab833cff58408488212aeada0f1fc8459317894b11eaec46",
+    "user_mapping.txt": "ce8d478d2574f46cebca6c4e6236dc54b5baaab3410ddd8f8fe9c3bb6fb902aa",
+    "validation.txt": "bc35d21d61d84f370434441171833fe4cf3a7c66c0cde57667cbb8cd2f34d74d"
+  }
+}

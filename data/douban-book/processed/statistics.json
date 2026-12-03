@@ -1,0 +1,46 @@
+{
+  "dataset": "douban-book",
+  "split_seed": 2026,
+  "split_policy": "per-user floor(0.1*n) validation and floor(0.2*n) test, min 1; remainder train; exclude unsupported held-out items",
+  "core": 5,
+  "upstream": {
+    "rows": 792062,
+    "users": 13024,
+    "items": 22347,
+    "rating_histogram": {
+      "1": 4064,
+      "2": 16627,
+      "3": 172951,
+      "4": 333685,
+      "5": 264735
+    },
+    "threshold": 4
+  },
+  "rating_qualified_rows": 598420,
+  "users": 10424,
+  "items": 20056,
+  "interactions": 586056,
+  "train": 417543,
+  "validation": 55336,
+  "test": 113142,
+  "train_supported_items": 20050,
+  "excluded_validation_pairs": 10,
+  "excluded_test_pairs": 25,
+  "provenance": "New deterministic split of a pinned public benchmark release; NOT the original paper split.",
+  "sha256": {
+    "interactions.tsv": "53cbab4993beec0dd418442c81e5785459b163fdb94dcfc378a93613fb79625e",
+    "item_mapping.tsv": "8a642cee7d4c00f9ee71108239ab0798cf692cb7d3785ee50e694e916b623b5a",
+    "splits.npz": "9410d298787e5a82d4bff5bb8552917038ee45086733522c1f562461bbb95aa9",
+    "test.tsv": "3a4569bc9978717d8579e3d13fd03efc148508a9fbff3ace9925ffd9fc98286e",
+    "train.tsv": "7c8f9e1613817258665035ab7af801869f4630fc045eef1bdfab5e332dcab6f2",
+    "user_mapping.tsv": "2f28e6d62b170a9ea94d3736254f76deb0032d37a0231c974098291da265984e",
+    "validation.tsv": "5599e462e14095e47e7a5ca74a19174b867edca2630ceb33f6e60a2aa548a418",
+    "excluded_heldout_interactions.txt": "d9d3b07f95d8bea461e2706ed7cc26cbb89ce50ecf93b9012f04f55175df7741",
+    "interactions.txt": "53cbab4993beec0dd418442c81e5785459b163fdb94dcfc378a93613fb79625e",
+    "item_mapping.txt": "8a642cee7d4c00f9ee71108239ab0798cf692cb7d3785ee50e694e916b623b5a",
+    "test.txt": "3a4569bc9978717d8579e3d13fd03efc148508a9fbff3ace9925ffd9fc98286e",
+    "train.txt": "7c8f9e1613817258665035ab7af801869f4630fc045eef1bdfab5e332dcab6f2",
+    "user_mapping.txt": "2f28e6d62b170a9ea94d3736254f76deb0032d37a0231c974098291da265984e",
+    "validation.txt": "5599e462e14095e47e7a5ca74a19174b867edca2630ceb33f6e60a2aa548a418"
+  }
+}

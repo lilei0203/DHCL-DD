@@ -1,0 +1,21 @@
+{
+  "repository": "librahu/HIN-Datasets-for-Recommendation-and-Network-Embedding",
+  "commit": "cc05c484b628b08237f0a876fcebf99d736ccbea",
+  "format": "explicit user item rating; ratings >= 4 become positives",
+  "files": [
+    {
+      "file": "user_book.dat",
+      "url": "https://raw.githubusercontent.com/librahu/HIN-Datasets-for-Recommendation-and-Network-Embedding/cc05c484b628b08237f0a876fcebf99d736ccbea/Douban%20Book/user_book.dat",
+      "sha256": "eb13b7d0b7704c0c8b28ff662db0dd383b03d1b70ffab4ffb64a891fd1e74084",
+      "bytes": 9298769
+    },
+    {
+      "file": "UPSTREAM_README.md",
+      "url": "https://raw.githubusercontent.com/librahu/HIN-Datasets-for-Recommendation-and-Network-Embedding/cc05c484b628b08237f0a876fcebf99d736ccbea/README.md",
+      "sha256": "fe614a3cb6ba43fde8c577b74bc1fc61e1ed7633fcfdf9b6dfa749423be6cd99",
+      "bytes": 6075
+    }
+  ],
+  "status": "public upstream benchmark copy, not recovered original DHCL-DD experiment data",
+  "rights": "Third-party data. Upstream availability does not confer a new redistribution license; retain source terms and verify rights before public archiving."
+}

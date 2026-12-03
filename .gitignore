@@ -2,8 +2,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
-data/*/raw/
-data/*/processed/
 data/*/cache/
 runs/
 *.zip

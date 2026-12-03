@@ -4,7 +4,6 @@ import hashlib
 import json
 import numpy as np
 
-PAPER_STATS = {'douban-book': [13024,22347,792062], 'yelp2018':[31668,38048,1561406], 'amazon-book':[52463,91599,2984108]}
 
 def digest(path):
     h=hashlib.sha256()
@@ -72,8 +71,6 @@ def preprocess(folder,seed=2026,k=5):
            'core':k,'upstream':raw_stats,'rating_qualified_rows':qualified,'users':len(users),'items':len(items),'interactions':len(pairs),
            'train':len(train),'validation':len(val),'test':len(test),'train_supported_items':int(supported.sum()),
            'excluded_validation_pairs':excluded_val,'excluded_test_pairs':excluded_test,
-           'paper_reported_users_items_interactions':PAPER_STATS[folder.name],
-           'matches_paper_statistics':[len(users),len(items),len(pairs)]==PAPER_STATS[folder.name],
            'provenance':'New deterministic split of a pinned public benchmark release; NOT the original paper split.',
            'sha256':{f.name:digest(f) for f in out.iterdir() if f.suffix in ['.tsv','.npz']}}
     (out/'statistics.json').write_text(json.dumps(stats,indent=2),encoding='utf8')

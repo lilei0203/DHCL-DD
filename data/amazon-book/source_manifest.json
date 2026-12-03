@@ -1,0 +1,39 @@
+{
+  "repository": "kuandeng/LightGCN",
+  "commit": "b067ec05f16a24e0e1efe63cd82385f0c469af20",
+  "format": "binarized adjacency lists; upstream train+test union is re-split independently",
+  "files": [
+    {
+      "file": "train.txt",
+      "url": "https://raw.githubusercontent.com/kuandeng/LightGCN/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/amazon-book/train.txt",
+      "sha256": "529066026085919381acd4ce19f69e9eafa4af3fef1a10119ea5551cc2ef8530",
+      "bytes": 14125691
+    },
+    {
+      "file": "test.txt",
+      "url": "https://raw.githubusercontent.com/kuandeng/LightGCN/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/amazon-book/test.txt",
+      "sha256": "6250754994dd953b91b48dccdd77a73f318e0634b4757c2abfcc9d33a54ab0f5",
+      "bytes": 3848611
+    },
+    {
+      "file": "user_list.txt",
+      "url": "https://raw.githubusercontent.com/kuandeng/LightGCN/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/amazon-book/user_list.txt",
+      "sha256": "b59cc7e4a1826e1eb313c4f0557bdafbb70661346d9c93911b97fe0e9fbd7078",
+      "bytes": 1080734
+    },
+    {
+      "file": "item_list.txt",
+      "url": "https://raw.githubusercontent.com/kuandeng/LightGCN/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/amazon-book/item_list.txt",
+      "sha256": "8eee6caf6e666d95fc24ca8e0ec089ee90b1b2d1dc17933726359a6b3ecd62cb",
+      "bytes": 1546089
+    },
+    {
+      "file": "UPSTREAM_README.md",
+      "url": "https://raw.githubusercontent.com/kuandeng/LightGCN/b067ec05f16a24e0e1efe63cd82385f0c469af20/README.md",
+      "sha256": "be7d130e751d061525ac6527b6ea5cc2eab411b56770b289972b6cbe7ad7859c",
+      "bytes": 4707
+    }
+  ],
+  "status": "public upstream benchmark copy, not recovered original DHCL-DD experiment data",
+  "rights": "Third-party data. Upstream availability does not confer a new redistribution license; retain source terms and verify rights before public archiving."
+}

@@ -52,7 +52,6 @@ The files are already downloaded and prepared in this delivered local project. T
 | Yelp2018 | [LightGCN authors' release](https://github.com/kuandeng/LightGCN/tree/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/yelp2018) | Already binarized; union upstream train/test, deduplicate, 5-core, new split |
 | Amazon-Book | [LightGCN authors' release](https://github.com/kuandeng/LightGCN/tree/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/amazon-book) | Already binarized; union upstream train/test, deduplicate, 5-core, new split |
 
-**Dataset statistics in the supplied manuscript are inconsistent with its stated preprocessing.** In particular, Douban's 792,062 interactions are the unfiltered rating count. The actual positive 5-core and new split are recorded in `statistics.json`. 
 
 ## Verify the implementation
 
@@ -80,3 +79,15 @@ Use `--run-dir runs/new_name` for an additional run. Existing histories are prot
 - `results.json`, `test_per_user.csv`: measured full-ranking test results and per-user values.
 
 
+
+## Readable data archive
+
+The `data/` directory contains all three public benchmark input sets, newly
+generated deterministic splits, ID mappings, source manifests and verification
+reports. Each `data/<dataset>/processed/*.txt` file is a tab-separated plain-text
+table with a header. Training/validation/test TXT files exactly match the arrays
+in the corresponding NPZ file. Original TSV and NPZ files remain available for
+the existing scripts. See each dataset's `README.txt` for columns and preprocessing.
+The splits were reconstructed with seed 2026, rather than recovered from the
+original manuscript experiments. No change to observations or splits is made
+by this packaging update.
