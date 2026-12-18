@@ -80,9 +80,28 @@ class Dataset:
     def __init__(self,folder):
         import scipy.sparse as sp
         self.folder=Path(folder)
-        with np.load(self.folder/'processed'/'splits.npz') as z:
-            self.n_users=int(z['n_users']);self.n_items=int(z['n_items'])
-            self.train=z['train'];self.validation=z['validation'];self.test=z['test']
+        # The public TXT files live together in data/. Counts include IDs
+        # without training support, so do not infer them from unique rows.
+        spec_path=Path(__file__).resolve().parents[1]/'docs'/'splits.json'
+        spec=json.loads(spec_path.read_text())[self.folder.name] if spec_path.exists() else None
+        if spec and (self.folder.parent/(spec['prefix']+'_train.txt')).is_file():
+            self.n_users,self.n_items=spec['users'],spec['items']
+            for split in ('train','validation','test'):
+                path=self.folder.parent/(spec['prefix']+'_'+split+'.txt')
+                if digest(path)!=spec['sha256'][path.name]:
+                    raise ValueError(f'Unexpected content in {path.name}')
+                pairs=np.loadtxt(path,dtype=np.int64,delimiter='\t',skiprows=1,ndmin=2)
+                if pairs.shape!=(spec[split],2) or (pairs<0).any() or (pairs[:,0]>=self.n_users).any() or (pairs[:,1]>=self.n_items).any():
+                    raise ValueError(f'Invalid rows in {path.name}')
+                setattr(self,split,pairs)
+            self.split_sha256=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
+        else:
+            # Optional local rebuilds from upstream data retain their own cache.
+            cache=self.folder/'processed'/'splits.npz'
+            with np.load(cache) as z:
+                self.n_users=int(z['n_users']);self.n_items=int(z['n_items'])
+                self.train=z['train'];self.validation=z['validation'];self.test=z['test']
+            self.split_sha256=digest(cache)
         self.matrix=sp.csr_matrix((np.ones(len(self.train),dtype=np.float32),self.train.T),shape=(self.n_users,self.n_items))
         self.supported_items=np.flatnonzero(np.asarray(self.matrix.sum(axis=0)).ravel()>0)
         self.train_keys=np.sort(self.train[:,0]*self.n_items+self.train[:,1])

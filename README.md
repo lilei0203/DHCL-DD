@@ -1,26 +1,18 @@
 # DHCL-DD
 
-Independent PyTorch reconstruction of **Dynamic hypergraph contrastive learning with dual-level denoising for recommendation**, based on the supplied manuscript. This project contains a working implementation, pinned public benchmark inputs, deterministic newly generated splits, tests, and recorded local experiments.
+This independent PyTorch implementation follows the manuscript on dynamic hypergraph contrastive learning with dual-level denoising for recommendation. The supplied data are reconstructed benchmark splits (seed 2026). The original experimental partitions were unavailable. The reconstruction does not establish that the reported manuscript results were reproduced.
 
-## Layout
+## Using the nine TXT files
 
-```text
-DHCL-DD/
-  dhcldd/                 model, structures, preprocessing, full-ranking evaluator
-  configs/paper.json      manuscript default hyperparameters and 500-epoch limit
-  configs/local_run.json  explicitly shortened local experiment configuration
-  scripts/               download, preprocessing and integrity checks
-  tests/                 numerical reference, gradient and leakage tests
-  data/
-    douban-book/
-    yelp2018/
-    amazon-book/
-      raw/               unchanged upstream files
-      processed/         interactions, train/validation/test TSVs, ID maps, NPZ
-      source_manifest.json
-  runs/                  logs, configurations, checkpoints and measured metrics
-  docs/                  implementation choices and manuscript discrepancies
-```
+The GitHub checkout includes all nine files in `data/`. For a Zenodo download, extract the code archive and place the nine separate TXT files in `data/` beside the source directories. Keep their filenames unchanged. Each row after the header contains a zero-based user ID and item ID separated by a tab. Each pair denotes an observed positive interaction.
+
+| Dataset | Training | Validation | Test |
+|---|---|---|---|
+| Douban-Book | 417,543 | 55,336 | 113,142 |
+| Yelp2018 | 1,117,356 | 143,637 | 300,413 |
+| Amazon-Book | 2,129,799 | 277,332 | 576,977 |
+
+The loader reads the TXT files directly. `docs/splits.json` records dimensions, split counts, exclusions and SHA-256 hashes. The interaction count before splitting includes 35 Douban-Book pairs excluded from validation or test because their items lacked training support. See [implementation notes](docs/IMPLEMENTATION_NOTES.md) for the reconstruction scope and differences from the manuscript. Historical run reports describe a short local experiment. Checkpoints and raw logs are not bundled.
 
 ## Environment
 
@@ -34,17 +26,13 @@ python -m venv .venv
 
 CPU-only installation is supported with `--index-url https://download.pytorch.org/whl/cpu` in the first pip command. Linux uses `.venv/bin/python` instead. See [official PyTorch installation history](https://pytorch.org/get-started/previous-versions/). A 4GB GPU is adequate only with careful memory use; large datasets and the full paper schedule require substantially more runtime. Layer activation checkpointing and chunked exact contrastive denominators reduce memory without caching stale trainable representations.
 
-If Windows reports WinError 650 when installing through a junction, invoke the Python executable by its resolved physical path. The current workspace's `C:\Users\lilei\Documents\Codex\...` location resolves to `D:\codex\outputs\...`.
+## Check the data
 
-## Download and prepare all three datasets
-
-```powershell
-.venv\Scripts\python.exe scripts/download_data.py
-.venv\Scripts\python.exe scripts/prepare_data.py --seed 2026
-.venv\Scripts\python.exe scripts/check_data.py
+```sh
+python scripts/check_data.py
 ```
 
-The files are already downloaded and prepared in this delivered local project. The scripts make the process repeatable on another machine. Raw source files are never replaced by invented samples. Sources are pinned to commits with SHA-256 checksums:
+The check verifies hashes, duplicate pairs, split disjointness, and training coverage. For an optional independent rebuild, run `scripts/download_data.py` and then `scripts/prepare_data.py --seed 2026` in a separate checkout without the nine TXT files. Generated intermediates and caches stay local. Source terms apply to the third-party benchmarks.
 
 | Dataset | Upstream source | Treatment |
 |---|---|---|
@@ -52,14 +40,6 @@ The files are already downloaded and prepared in this delivered local project. T
 | Yelp2018 | [LightGCN authors' release](https://github.com/kuandeng/LightGCN/tree/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/yelp2018) | Already binarized; union upstream train/test, deduplicate, 5-core, new split |
 | Amazon-Book | [LightGCN authors' release](https://github.com/kuandeng/LightGCN/tree/b067ec05f16a24e0e1efe63cd82385f0c469af20/Data/amazon-book) | Already binarized; union upstream train/test, deduplicate, 5-core, new split |
 
-
-## Verify the implementation
-
-```powershell
-.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Tests compare sparse attention and gradients against direct equation calculations, exact Jaccard neighbors and tie-breaking, structural coverage, exact symmetric InfoNCE, ranking metrics, and disjoint deterministic splits.
 
 ## Run one dataset
 
@@ -71,23 +51,4 @@ Tests compare sparse attention and gradients against direct equation calculation
 .venv\Scripts\python.exe -u train.py --dataset douban-book --config configs/local_run.json
 ```
 
-Use `--run-dir runs/new_name` for an additional run. Existing histories are protected from accidental overwrite. Resume interrupted training with:
-
-- `config.json`, `environment.json`: actual settings, software, hardware, split and code hashes.
-- `history.jsonl`: per-epoch actual loss, complete interaction count, filtering statistics, validation results and elapsed time.
-- `best.pt`, `last.pt`: best validation model and resumable last training state.
-- `results.json`, `test_per_user.csv`: measured full-ranking test results and per-user values.
-
-
-
-## Readable data archive
-
-The `data/` directory contains all three public benchmark input sets, newly
-generated deterministic splits, ID mappings, source manifests and verification
-reports. Each `data/<dataset>/processed/*.txt` file is a tab-separated plain-text
-table with a header. Training/validation/test TXT files exactly match the arrays
-in the corresponding NPZ file. Original TSV and NPZ files remain available for
-the existing scripts. See each dataset's `README.txt` for columns and preprocessing.
-The splits were reconstructed with seed 2026, rather than recovered from the
-original manuscript experiments. No change to observations or splits is made
-by this packaging update.
+Choose a new output directory with `--run-dir runs/new_name`. Training creates local logs and model checkpoints. Resume using `--resume` with the matching last checkpoint. Checkpoints produced by the earlier binary-data loader use a different split fingerprint.

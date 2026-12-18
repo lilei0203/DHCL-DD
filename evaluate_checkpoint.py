@@ -18,7 +18,7 @@ if __name__=='__main__':
     state=torch.load(args.checkpoint,map_location=device,weights_only=False);c=state['config']
     torch.set_num_threads(c.get('cpu_threads',4))
     data=Dataset(ROOT/'data'/c['dataset'])
-    if digest(data.folder/'processed'/'splits.npz')!=state['split_sha256']:raise ValueError('Checkpoint and data split do not match')
+    if data.split_sha256!=state['split_sha256']:raise ValueError('Checkpoint and data split do not match')
     key=hashlib.sha256(data.train.tobytes()+str(c['q']).encode()).hexdigest()[:20]
     graph=build_graph(data.train,data.n_users,data.n_items,c['q'],device,data.folder/'cache'/f'original_{key}.npz')
     model=DHCLDD(data.n_users,data.n_items,c['d'],c['layers']).to(device)

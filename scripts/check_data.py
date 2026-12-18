@@ -8,11 +8,9 @@ from dhcldd.data import Dataset,digest
 
 def check(name):
     folder=ROOT/'data'/name
-    manifest=json.loads((folder/'source_manifest.json').read_text())
-    for record in manifest['files']:
-        assert digest(folder/'raw'/record['file'])==record['sha256'],record['file']
-    stats=json.loads((folder/'processed'/'statistics.json').read_text())
-    for f,h in stats['sha256'].items():assert digest(folder/'processed'/f)==h,f
+    spec=json.loads((ROOT/'docs'/'splits.json').read_text())[name]
+    for file,expected in spec['sha256'].items():
+        assert digest(ROOT/'data'/file)==expected,file
     data=Dataset(folder)
     arrays=[data.train,data.validation,data.test]
     keys=[a[:,0]*data.n_items+a[:,1] for a in arrays]

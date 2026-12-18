@@ -67,10 +67,9 @@ def main():
     run.mkdir(parents=True,exist_ok=True)
     if (run/'history.jsonl').exists() and not args.resume and not args.profile_steps:
         raise FileExistsError('Existing run: use a new --run-dir or --resume; logs are never silently overwritten')
-    stats=json.loads((data.folder/'processed'/'statistics.json').read_text())
     env={'python':sys.version,'platform':platform.platform(),'torch':torch.__version__,'numpy':np.__version__,
          'cuda_runtime':torch.version.cuda,'gpu':torch.cuda.get_device_name() if device=='cuda' else None,
-         'device':device,'split_sha256':digest(data.folder/'processed'/'splits.npz'),
+         'device':device,'split_sha256':data.split_sha256,
          'code_sha256':{str(f.relative_to(ROOT)):digest(f) for f in [ROOT/'train.py',*sorted((ROOT/'dhcldd').glob('*.py'))]},
          'status':'New independent reconstruction run; not original manuscript experimental evidence',
          'determinism':'Seeded preprocessing, sampling, initialization; CUDA index_add/scatter floating-point reductions can be nondeterministic.'}

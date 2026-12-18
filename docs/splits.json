@@ -1,0 +1,59 @@
+{
+  "douban-book": {
+    "users": 10424,
+    "items": 20056,
+    "interactions": 586056,
+    "train": 417543,
+    "validation": 55336,
+    "test": 113142,
+    "split_seed": 2026,
+    "split_policy": "per-user floor(0.1*n) validation and floor(0.2*n) test, min 1; remainder train; exclude unsupported held-out items",
+    "excluded_validation_pairs": 10,
+    "excluded_test_pairs": 25,
+    "provenance": "New deterministic split of a pinned public benchmark release; NOT the original paper split.",
+    "prefix": "Douban-Book",
+    "sha256": {
+      "Douban-Book_train.txt": "7c8f9e1613817258665035ab7af801869f4630fc045eef1bdfab5e332dcab6f2",
+      "Douban-Book_validation.txt": "5599e462e14095e47e7a5ca74a19174b867edca2630ceb33f6e60a2aa548a418",
+      "Douban-Book_test.txt": "3a4569bc9978717d8579e3d13fd03efc148508a9fbff3ace9925ffd9fc98286e"
+    }
+  },
+  "yelp2018": {
+    "users": 31668,
+    "items": 38048,
+    "interactions": 1561406,
+    "train": 1117356,
+    "validation": 143637,
+    "test": 300413,
+    "split_seed": 2026,
+    "split_policy": "per-user floor(0.1*n) validation and floor(0.2*n) test, min 1; remainder train; exclude unsupported held-out items",
+    "excluded_validation_pairs": 0,
+    "excluded_test_pairs": 0,
+    "provenance": "New deterministic split of a pinned public benchmark release; NOT the original paper split.",
+    "prefix": "Yelp2018",
+    "sha256": {
+      "Yelp2018_train.txt": "c73abcf2c1957681ab833cff58408488212aeada0f1fc8459317894b11eaec46",
+      "Yelp2018_validation.txt": "bc35d21d61d84f370434441171833fe4cf3a7c66c0cde57667cbb8cd2f34d74d",
+      "Yelp2018_test.txt": "6bcadfd8ce1e857cbfb53fdbd0932b43305929d4ee6d8780094b66207e353701"
+    }
+  },
+  "amazon-book": {
+    "users": 52643,
+    "items": 91599,
+    "interactions": 2984108,
+    "train": 2129799,
+    "validation": 277332,
+    "test": 576977,
+    "split_seed": 2026,
+    "split_policy": "per-user floor(0.1*n) validation and floor(0.2*n) test, min 1; remainder train; exclude unsupported held-out items",
+    "excluded_validation_pairs": 0,
+    "excluded_test_pairs": 0,
+    "provenance": "New deterministic split of a pinned public benchmark release; NOT the original paper split.",
+    "prefix": "Amazon-Book",
+    "sha256": {
+      "Amazon-Book_train.txt": "25a20bc6088530addb4624515501fb5e829e9b9ac73ca21d0815c0a51ea94ec2",
+      "Amazon-Book_validation.txt": "09f8df05649878de3ede5e53fd88d3c45ec5f00a21e7a84b521324c5b2a64815",
+      "Amazon-Book_test.txt": "3945cae82799b3833160d913adbd39ceecdd1b1fd877ca10066d5dbe90d470ed"
+    }
+  }
+}

@@ -8,12 +8,12 @@ if __name__=='__main__':
     result=json.loads((run/'results.json').read_text())
     config=json.loads((run/'config.json').read_text())
     history=[json.loads(line) for line in (run/'history.jsonl').read_text().splitlines()]
-    stats={name:json.loads((ROOT/'data'/name/'processed'/'statistics.json').read_text()) for name in ['douban-book','yelp2018','amazon-book']}
+    stats=json.loads((ROOT/'docs'/'splits.json').read_text())
     assert len(history)==result['completed_epochs']
     assert all(row['examples']==stats['douban-book']['train'] for row in history)
     assert any(row['phase']=='joint' and row['cl']>0 for row in history)
     report={'experiment_status':'Completed short full-data reconstruction experiment; not a reproduction of the manuscript performance table',
-            'datasets':{k:{field:v[field] for field in ['users','items','interactions','train','validation','test','matches_paper_statistics']} for k,v in stats.items()},
+            'datasets':{k:{field:v[field] for field in ['users','items','interactions','train','validation','test']} for k,v in stats.items()},
             'trained_dataset':'douban-book','config':config,'measured_test_results':result,
             'full_training_set_traversed_each_epoch':True,'joint_training_epochs':[r['epoch'] for r in history if r['phase']=='joint'],
             'selected_checkpoint_phase':next(r['phase'] for r in history if r['epoch']==result['best_epoch']),
